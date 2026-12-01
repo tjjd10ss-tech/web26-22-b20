@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>꽃말 사전</title>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #fff8fa;
+    font-family: Arial, sans-serif;
+    color: #444;
+}
+
+#page-wrapper {
+    width: 960px;
+    margin: 30px auto;
+    background: white;
+    border: 1px solid #f1dce3;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: #ffe8ef;
+    border-radius: 12px;
+}
+
+header h1 {
+    color: #c65c7b;
+    margin: 0;
+}
+
+header p { color: #8d6573; }
+
+#main-navigation {
+    background: #e9a9bc;
+    margin: 20px 0;
+    padding: 12px;
+}
+
+.outer-menu {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.outer-menu-item {
+    position: relative;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.inner-menu {
+    display: none;
+    position: absolute;
+    top: 22px;
+    left: -15px;
+    width: 140px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+    padding: 8px;
+    list-style: none;
+    box-shadow: 0 3px 8px #ddd;
+    z-index: 10;
+}
+
+.inner-menu-item a {
+    display: block;
+    padding: 8px;
+    color: #555;
+    text-decoration: none;
+    font-weight: normal;
+}
+
+.inner-menu-item a:hover {
+    background: #fff0f4;
+    color: #c65c7b;
+}
+
+#content {
+    display: flex;
+    gap: 20px;
+}
+
+#main-section {
+    width: 650px;
+}
+
+aside {
+    width: 230px;
+    padding: 15px;
+    background: #fff4f7;
+    border-radius: 10px;
+    height: fit-content;
+}
+
+h2 {
+    color: #c65c7b;
+    border-bottom: 2px solid #f5cbd7;
+    padding-bottom: 8px;
+}
+
+.search-area {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+input, select, button {
+    padding: 9px;
+    border: 1px solid #e8c5d0;
+    border-radius: 6px;
+}
+
+input { flex: 1; }
+
+button {
+    background: #e9a9bc;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover { background: #d987a2; }
+
+.flower-card {
+    border: 1px solid #f0dce3;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #fffdfd;
+    scroll-margin-top: 20px;
+}
+
+.flower-name {
+    color: #bd607e;
+    margin: 0 0 8px;
+}
+
+.flower-card p { margin: 6px 0; }
+
+.favorite-btn {
+    margin-top: 8px;
+    background: #e8a5b8;
+}
+
+.favorite-btn.active {
+    background: #c65c7b;
+}
+
+#add-area {
+    margin-top: 25px;
+    padding: 15px;
+    background: #fff4f7;
+    border-radius: 10px;
+}
+
+#add-area input, #add-area select {
+    width: 100%;
+    margin: 5px 0;
+}
+
+#message, #guide-message {
+    color: #c65c7b;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.guide-item {
+    cursor: pointer;
+    padding: 7px;
+    border-bottom: 1px solid #f2dce4;
+}
+
+.guide-item:hover { color: #c65c7b; }
+
+#no-result {
+    display: none;
+    color: #c65c7b;
+    padding: 15px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    padding: 15px;
+    background: #fff0f4;
+    color: #a36b7e;
+}
+</style>
+</head>
+
+<body>
+<div id="page-wrapper">
+
+<header>
+    <h1>🌸 꽃말 사전 🌸</h1>
+    <p>꽃에 담긴 아름다운 의미를 찾아보세요.</p>
+</header>
+
+<nav id="main-navigation">
+    <ul class="outer-menu">
+        <li class="outer-menu-item">
+            <span class="menu-title">꽃말 사전 ▼</span>
+            <ul class="inner-menu">
+                <li class="inner-menu-item"><a href="#rose">장미</a></li>
+                <li class="inner-menu-item"><a href="#tulip">튤립</a></li>
+                <li class="inner-menu-item"><a href="#sunflower">해바라기</a></li>
+                <li class="inner-menu-item"><a href="#cherry">벚꽃</a></li>
+                <li class="inner-menu-item"><a href="#freesia">프리지아</a></li>
+                <li class="inner-menu-item"><a href="#forsythia">개나리</a></li>
+                <li class="inner-menu-item"><a href="#daffodil">수선화</a></li>
+                <li class="inner-menu-item"><a href="#hydrangea">수국</a></li>
+                <li class="inner-menu-item"><a href="#camellia">동백꽃</a></li>
+                <li class="inner-menu-item"><a href="#cosmos">코스모스</a></li>
+                <li class="inner-menu-item"><a href="#chrysanthemum">국화</a></li>
+                <li class="inner-menu-item"><a href="#lotus">연꽃</a></li>
+                <li class="inner-menu-item"><a href="#hibiscus">무궁화</a></li>
+                <li class="inner-menu-item"><a href="#primrose">복수초</a></li>
+                <li class="inner-menu-item"><a href="#jindallae">진달래</a></li>
+            </ul>
+        </li>
+        <li class="outer-menu-item">
+            <a href="#add-area" style="color:white;text-decoration:none;">꽃 추가하기</a>
+        </li>
+    </ul>
+</nav>
+
+<div id="content">
+
+<section id="main-section">
+
+<h2>꽃말 찾아보기</h2>
+
+<div class="search-area">
+    <input type="text" id="search-input" placeholder="꽃 이름을 검색하세요">
+    <select id="category-select">
+        <option value="all">전체 계절</option>
+        <option value="spring">봄</option>
+        <option value="summer">여름</option>
+        <option value="autumn">가을</option>
+        <option value="winter">겨울</option>
+    </select>
+</div>
+
+<div id="flower-list">
+
+    <div class="flower-card" id="rose" data-name="장미" data-category="summer">
+        <h3 class="flower-name">🌹 장미</h3>
+        <p>꽃말: 사랑, 아름다움, 열정</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="tulip" data-name="튤립" data-category="spring">
+        <h3 class="flower-name">🌷 튤립</h3>
+        <p>꽃말: 사랑의 고백, 영원한 애정</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="sunflower" data-name="해바라기" data-category="summer">
+        <h3 class="flower-name">🌻 해바라기</h3>
+        <p>꽃말: 기다림, 숭배, 변치 않는 사랑</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="cherry" data-name="벚꽃" data-category="spring">
+        <h3 class="flower-name">🌸 벚꽃</h3>
+        <p>꽃말: 아름다운 정신, 순결</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="freesia" data-name="프리지아" data-category="spring">
+        <h3 class="flower-name">🌼 프리지아</h3>
+        <p>꽃말: 새로운 시작, 순수한 마음</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="forsythia" data-name="개나리" data-category="spring">
+        <h3 class="flower-name">🌼 개나리</h3>
+        <p>꽃말: 희망, 기대, 깊은 정</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="daffodil" data-name="수선화" data-category="spring">
+        <h3 class="flower-name">🌼 수선화</h3>
+        <p>꽃말: 자기 사랑, 자존심</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="hydrangea" data-name="수국" data-category="summer">
+        <h3 class="flower-name">💐 수국</h3>
+        <p>꽃말: 진심, 변덕, 감사</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="camellia" data-name="동백꽃" data-category="winter">
+        <h3 class="flower-name">🌺 동백꽃</h3>
+        <p>꽃말: 기다림, 겸손한 아름다움</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="cosmos" data-name="코스모스" data-category="autumn">
+        <h3 class="flower-name">🌼 코스모스</h3>
+        <p>꽃말: 순정, 조화, 평화</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="chrysanthemum" data-name="국화" data-category="autumn">
+        <h3 class="flower-name">🌼 국화</h3>
+        <p>꽃말: 성실, 고결, 진실</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="lotus" data-name="연꽃" data-category="summer">
+        <h3 class="flower-name">🪷 연꽃</h3>
+        <p>꽃말: 청결, 신성, 순수한 마음</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="hibiscus" data-name="무궁화" data-category="summer">
+        <h3 class="flower-name">🌺 무궁화</h3>
+        <p>꽃말: 섬세한 아름다움, 끈기</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="primrose" data-name="복수초" data-category="winter">
+        <h3 class="flower-name">🌼 복수초</h3>
+        <p>꽃말: 영원한 행복, 슬픈 추억</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+    <div class="flower-card" id="jindallae" data-name="진달래" data-category="spring">
+        <h3 class="flower-name">🌺 진달래</h3>
+        <p>꽃말: 사랑의 기쁨, 절제</p>
+        <button class="favorite-btn">♡ 찜하기</button>
+    </div>
+
+</div>
+
+<p id="no-result">검색 결과가 없습니다.</p>
+
+<div id="add-area">
+    <h2>새로운 꽃 추가하기</h2>
+    <input type="text" id="flower-name-input" placeholder="꽃 이름">
+    <input type="text" id="flower-meaning-input" placeholder="꽃말">
+    <select id="flower-category-input">
+        <option value="spring">봄</option>
+        <option value="summer">여름</option>
+        <option value="autumn">가을</option>
+        <option value="winter">겨울</option>
+    </select>
+    <button id="add-btn">꽃 추가</button>
+    <p id="message"></p>
+</div>
+
+</section>
+
+<aside>
+    <h3>💗 나의 찜 목록</h3>
+    <p>찜한 꽃: <span id="favorite-count">0</span>개</p>
+
+    <hr>
+
+    <h3>📌 이용 안내</h3>
+    <div class="guide-item" data-guide="꽃 이름을 검색창에 입력하면 해당 꽃을 찾을 수 있어요.">🔎 꽃 검색 방법</div>
+    <div class="guide-item" data-guide="계절을 선택하면 해당 계절에 피는 꽃을 볼 수 있어요.">🌷 계절별 검색</div>
+    <div class="guide-item" data-guide="찜하기 버튼을 누르면 찜한 꽃의 개수가 올라가요.">❤️ 찜하기 기능</div>
+    <div class="guide-item" data-guide="아래 꽃 추가하기에서 새로운 꽃을 등록할 수 있어요.">🌸 꽃 추가 방법</div>
+
+    <p id="guide-message"></p>
+</aside>
+
+</div>
+
+<footer>
+    나만의 작은 꽃말 사전 🌷
+</footer>
+
+</div>
+
+<script>
+$(document).ready(function() {
+
+    // 상단 메뉴에 마우스를 올리면 하위 메뉴 표시
+    $('.outer-menu-item').on('mouseenter', function() {
+        $(this).find('.inner-menu').show();
+    });
+
+    // 마우스가 벗어나면 하위 메뉴 숨기기
+    $('.outer-menu-item').on('mouseleave', function() {
+        $(this).find('.inner-menu').hide();
+    });
+
+    // 꽃 이름 검색 및 계절별 분류
+    function filterFlowers() {
+        let keyword = $.trim($('#search-input').val()).toLowerCase();
+        let category = $('#category-select').val();
+        let visibleCount = 0;
+
+        $('.flower-card').each(function() {
+            let name = $(this).attr('data-name').toLowerCase();
+            let flowerCategory = $(this).attr('data-category');
+
+            let nameMatch = name.includes(keyword);
+            let categoryMatch = category === 'all' || category === flowerCategory;
+
+            if (nameMatch && categoryMatch) {
+                $(this).show();
+                visibleCount++;
+            } else {
+                $(this).hide();
+            }
+        });
+
+        if (visibleCount === 0) {
+            $('#no-result').show();
+        } else {
+            $('#no-result').hide();
+        }
+    }
+
+    // 검색창에 입력할 때마다 검색 실행
+    $('#search-input').on('input', function() {
+        filterFlowers();
+    });
+
+    // 계절 선택이 바뀌면 꽃 목록 변경
+    $('#category-select').on('change', function() {
+        filterFlowers();
+    });
+
+    // 찜하기 버튼 클릭 이벤트: 새로 추가된 꽃에도 적용
+    $('#flower-list').on('click', '.favorite-btn', function() {
+        $(this).toggleClass('active');
+
+        if ($(this).hasClass('active')) {
+            $(this).text('♥ 찜 완료');
+        } else {
+            $(this).text('♡ 찜하기');
+        }
+
+        $('#favorite-count').text($('.favorite-btn.active').length);
+    });
+
+    // 새로운 꽃 추가하기
+    $('#add-btn').on('click', function() {
+        let name = $('#flower-name-input').val().trim();
+        let meaning = $('#flower-meaning-input').val().trim();
+        let category = $('#flower-category-input').val();
+
+        if (name === '' || meaning === '') {
+            $('#message').text('꽃 이름과 꽃말을 모두 입력해 주세요.');
+            return;
+        }
+
+        let duplicate = false;
+
+        $('.flower-card').each(function() {
+            if ($(this).attr('data-name') === name) {
+                duplicate = true;
+            }
+        });
+
+        if (duplicate) {
+            $('#message').text('이미 등록된 꽃 이름이에요.');
+            return;
+        }
+
+        let newCard = $('<div>').addClass('flower-card');
+        newCard.attr('data-name', name);
+        newCard.attr('data-category', category);
+
+        let title = $('<h3>').addClass('flower-name').text('🌸 ' + name);
+        let description = $('<p>').text('꽃말: ' + meaning);
+        let favoriteButton = $('<button>').addClass('favorite-btn').text('♡ 찜하기');
+
+        newCard.append(title, description, favoriteButton);
+        $('#flower-list').append(newCard);
+
+        $('#flower-name-input').val('');
+        $('#flower-meaning-input').val('');
+        $('#message').text('새로운 꽃이 추가되었어요!');
+
+        filterFlowers();
+    });
+
+    // 이용 안내 항목을 누르면 설명 표시
+    $('.guide-item').on('click', function() {
+        let message = $(this).attr('data-guide');
+        $('#guide-message').text(message);
+    });
+
+});
+</script>
+
+</body>
+</html>
